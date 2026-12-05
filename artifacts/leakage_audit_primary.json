@@ -1,0 +1,22 @@
+{
+  "test_tasks_checked": 2819,
+  "train_tasks_selected": 600,
+  "dataset_counts": {
+    "MATH_TRAIN": 300,
+    "GSM8K_TRAIN": 300
+  },
+  "math_level_counts": {
+    "Level 1": 60,
+    "Level 2": 60,
+    "Level 3": 60,
+    "Level 4": 60,
+    "Level 5": 60
+  },
+  "math_excluded_overlap": 1,
+  "math_excluded_gold": 4,
+  "gsm_excluded_overlap": 0,
+  "gsm_excluded_gold": 0,
+  "exact_hash_overlap_with_test": 0,
+  "normalized_hash_overlap_with_test": 0,
+  "leakage_free_verified": true
+}
