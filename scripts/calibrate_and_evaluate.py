@@ -169,25 +169,29 @@ def main() -> None:
             s3 = rec["stage3"]
             prm = rec.get("prm") or {}
             tb = rec.get("tiebreak") or {}
-            outcome = arbitrate_stage3(
-                answer_1=str(s1.get("answer", "")),
-                valid_1=bool(s1["valid"]),
-                tokens_1=int(s1["prompt_tokens"]) + int(s1["completion_tokens"]),
-                escalate=bool(escalate_mask[i]),
-                budget_cap=cfg.budget_cap,
-                answer_2=str(s3.get("answer", "")),
-                valid_2=bool(s3["valid"]),
-                tokens_2=int(s3["prompt_tokens"]) + int(s3["completion_tokens"]),
-                prm_steps_1=prm.get("steps_1"),
-                prm_steps_2=prm.get("steps_2"),
-                prm_tokens_1=int(prm.get("prm_tokens_1", 0)),
-                prm_tokens_2=int(prm.get("prm_tokens_2", 0)),
-                fusion_rule=args.fusion_rule,
-                use_prm=not args.no_prm,
-                tiebreak_answer=tb.get("answer"),
-                tiebreak_valid=bool(tb.get("valid", False)),
-                tiebreak_tokens=int(tb.get("total_tokens", 0)),
-            )
+            try:
+                outcome = arbitrate_stage3(
+                    answer_1=str(s1.get("answer", "")),
+                    valid_1=bool(s1["valid"]),
+                    tokens_1=int(s1["prompt_tokens"]) + int(s1["completion_tokens"]),
+                    escalate=bool(escalate_mask[i]),
+                    budget_cap=cfg.budget_cap,
+                    answer_2=str(s3.get("answer", "")),
+                    valid_2=bool(s3["valid"]),
+                    tokens_2=int(s3["prompt_tokens"]) + int(s3["completion_tokens"]),
+                    prm_steps_1=prm.get("steps_1"),
+                    prm_steps_2=prm.get("steps_2"),
+                    prm_tokens_1=int(prm.get("prm_tokens_1", 0)),
+                    prm_tokens_2=int(prm.get("prm_tokens_2", 0)),
+                    fusion_rule=args.fusion_rule,
+                    use_prm=not args.no_prm,
+                    tiebreak_answer=tb.get("answer"),
+                    tiebreak_valid=bool(tb.get("valid", False)),
+                    tiebreak_tokens=int(tb.get("total_tokens", 0)),
+                )
+            except ValueError as exc:
+                task_id = rec.get("task_id", f"index_{i}")
+                raise ValueError(f"Task {task_id!r}: {exc}") from exc
             ys_out[i] = int(s3["correct"]) if outcome.chosen_stage == 2 else int(s1["correct"])
             gen_toks[i] = outcome.gen_tokens
             prm_toks[i] = outcome.prm_tokens
@@ -200,6 +204,7 @@ def main() -> None:
 
         report["tiers"][tier_name] = {
             "threshold": tau,
+            "realized_escalation_rate_pct": round(100.0 * float(np.mean(escalate_mask)), 2),
             "macro_accuracy_pct": round(macro_acc, 4),
             "macro_sys_tokens": round(macro_sys, 2),
             "macro_prm_tokens": round(macro_prm, 2),

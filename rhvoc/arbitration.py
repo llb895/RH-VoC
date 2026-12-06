@@ -1,6 +1,6 @@
 """Stage-III heterogeneous escalation, consensus short-circuit, and conflict-triggered arbitration.
 
-Implements the four-branch decision hierarchy in Section 3.4, Eq. (8), and Proposition 2:
+Implements the four-branch decision hierarchy in Section 3.4, Eq. (4), and Section 3.5:
 1. Physical Truncation Guard (v_2 = 0 -> retain a_1, 0 PRM)
 2. Invalid-Stage-I Repair Short-Circuit (v_1 = 0 and v_2 = 1 -> accept a_2, 0 PRM)
 3. Consensus Short-Circuit (a_1 == a_2 -> emit a_1, 0 PRM)
@@ -12,6 +12,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from typing import Callable, Optional, Sequence
+
+from .equivalence import answers_equivalent
 
 
 @dataclass
@@ -46,7 +48,7 @@ def aggregate_step_rewards(step_probs: Sequence[float], rule: str = "log_prod") 
     """Fuse per-step PRM probabilities r_j into a scalar trajectory score.
 
     Supported rules:
-    - ``"log_prod"``: sum_j log(r_j)  (default in Eq. 8)
+    - ``"log_prod"``: sum_j log(r_j)  (default in Eq. 4)
     - ``"min"``: min_j r_j
     - ``"mean"``: (1 / K) * sum_j r_j
     - ``"last"``: r_K
@@ -75,7 +77,7 @@ def evaluate_2v1_fallback(
     Adopts Stage-III candidate ``a_2`` if and only if the tiebreaking sample ``a_3``
     is valid and agrees exclusively with ``a_2``; otherwise retains Stage-I ``a_1``.
     """
-    eq = equiv_fn or (lambda a, b: bool(a) and bool(b) and a.strip() == b.strip())
+    eq = equiv_fn or answers_equivalent
     if valid_3 and answer_3 and eq(answer_3, answer_2) and not eq(answer_3, answer_1):
         return 2
     return 1
@@ -102,7 +104,7 @@ def arbitrate_stage3(
     equiv_fn: Optional[Callable[[str, str], bool]] = None,
 ) -> Stage3Outcome:
     """Execute the RH-VoC Stage-III decision hierarchy with exact dual-compute accounting."""
-    eq = equiv_fn or (lambda a, b: bool(a) and bool(b) and a.strip() == b.strip())
+    eq = equiv_fn or answers_equivalent
     t1 = min(int(tokens_1), int(budget_cap))
 
     if not escalate:
@@ -115,7 +117,7 @@ def arbitrate_stage3(
             prm_invoked=False,
         )
 
-    # Hard-budget physical truncation check (Proposition 1)
+    # Hard-budget physical truncation check (Section 3.5)
     if t1 + int(tokens_2) > int(budget_cap) or not valid_2:
         gen_tok = min(int(budget_cap), t1 + int(tokens_2))
         return Stage3Outcome(
@@ -154,15 +156,26 @@ def arbitrate_stage3(
 
     # Branch 4: Conflict-Triggered Arbitration (a_1 != a_2, both valid)
     if use_prm:
-        s1 = aggregate_step_rewards(prm_steps_1 or [0.5], rule=fusion_rule)
-        s2 = aggregate_step_rewards(prm_steps_2 or [0.5], rule=fusion_rule)
+        if prm_steps_1 is None or prm_steps_2 is None or len(prm_steps_1) == 0 or len(prm_steps_2) == 0:
+            raise ValueError(
+                "Conflict-triggered PRM arbitration requires non-empty prm_steps_1 and prm_steps_2. "
+                "Score conflicting candidate pairs with a PRM first or pass use_prm=False for 2-vs-1 fallback."
+            )
+        pt1, pt2 = int(prm_tokens_1), int(prm_tokens_2)
+        if pt1 <= 0 or pt2 <= 0:
+            raise ValueError(
+                "Conflict-triggered PRM arbitration requires positive prm_tokens_1 and prm_tokens_2 "
+                f"for accurate combined token accounting (got prm_tokens_1={pt1}, prm_tokens_2={pt2})."
+            )
+        s1 = aggregate_step_rewards(prm_steps_1, rule=fusion_rule)
+        s2 = aggregate_step_rewards(prm_steps_2, rule=fusion_rule)
         chosen = 2 if s2 > s1 else 1
         return Stage3Outcome(
             final_answer=a2 if chosen == 2 else answer_1,
             chosen_stage=chosen,
             branch="prm_arbitration",
             gen_tokens=gen_tok,
-            prm_tokens=int(prm_tokens_1) + int(prm_tokens_2),
+            prm_tokens=pt1 + pt2,
             prm_invoked=True,
         )
 

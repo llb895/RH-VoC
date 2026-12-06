@@ -1,0 +1,549 @@
+{
+  "created_at": 1796327827.2877455,
+  "n_tasks": 2819,
+  "scaling_methods": {
+    "SC(1)": {
+      "macro_acc": 82.58,
+      "pooled_acc": 84.85,
+      "pooled_correct": 2392,
+      "macro_gen_tok": 727.6,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 727.6,
+      "ds_acc": {
+        "MATH-500": 72.4,
+        "GSM8K": 86.73,
+        "SVAMP": 88.6
+      },
+      "ds_gen_tok": {
+        "MATH-500": 1330.4,
+        "GSM8K": 503.4,
+        "SVAMP": 349.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 1330.4,
+        "GSM8K": 503.4,
+        "SVAMP": 349.0
+      }
+    },
+    "SC(2)": {
+      "macro_acc": 83.89,
+      "pooled_acc": 85.63,
+      "pooled_correct": 2414,
+      "macro_gen_tok": 1451.6,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 1451.6,
+      "ds_acc": {
+        "MATH-500": 76.0,
+        "GSM8K": 86.88,
+        "SVAMP": 88.8
+      },
+      "ds_gen_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      }
+    },
+    "BoN-PRM-2": {
+      "macro_acc": 86.4,
+      "pooled_acc": 88.68,
+      "pooled_correct": 2500,
+      "macro_gen_tok": 1451.6,
+      "macro_prm_tok": 1339.8,
+      "macro_sys_tok": 2791.5,
+      "ds_acc": {
+        "MATH-500": 76.2,
+        "GSM8K": 90.6,
+        "SVAMP": 92.4
+      },
+      "ds_gen_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 2561.8,
+        "GSM8K": 881.6,
+        "SVAMP": 576.1
+      },
+      "ds_sys_tok": {
+        "MATH-500": 5216.8,
+        "GSM8K": 1883.7,
+        "SVAMP": 1274.0
+      }
+    },
+    "WBoN-PRM-2": {
+      "macro_acc": 86.9,
+      "pooled_acc": 88.97,
+      "pooled_correct": 2508,
+      "macro_gen_tok": 1451.6,
+      "macro_prm_tok": 1339.8,
+      "macro_sys_tok": 2791.5,
+      "ds_acc": {
+        "MATH-500": 77.6,
+        "GSM8K": 90.6,
+        "SVAMP": 92.5
+      },
+      "ds_gen_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 2561.8,
+        "GSM8K": 881.6,
+        "SVAMP": 576.1
+      },
+      "ds_sys_tok": {
+        "MATH-500": 5216.8,
+        "GSM8K": 1883.7,
+        "SVAMP": 1274.0
+      }
+    },
+    "SC-Cap5120(2)": {
+      "macro_acc": 83.89,
+      "pooled_acc": 85.63,
+      "pooled_correct": 2414,
+      "macro_gen_tok": 1451.6,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 1451.6,
+      "ds_acc": {
+        "MATH-500": 76.0,
+        "GSM8K": 86.88,
+        "SVAMP": 88.8
+      },
+      "ds_gen_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      }
+    },
+    "BoN-PRM-Cap5120-2": {
+      "macro_acc": 86.4,
+      "pooled_acc": 88.68,
+      "pooled_correct": 2500,
+      "macro_gen_tok": 1451.6,
+      "macro_prm_tok": 1339.8,
+      "macro_sys_tok": 2791.5,
+      "ds_acc": {
+        "MATH-500": 76.2,
+        "GSM8K": 90.6,
+        "SVAMP": 92.4
+      },
+      "ds_gen_tok": {
+        "MATH-500": 2654.9,
+        "GSM8K": 1002.0,
+        "SVAMP": 698.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 2561.8,
+        "GSM8K": 881.6,
+        "SVAMP": 576.1
+      },
+      "ds_sys_tok": {
+        "MATH-500": 5216.8,
+        "GSM8K": 1883.7,
+        "SVAMP": 1274.0
+      }
+    },
+    "SC(4)": {
+      "macro_acc": 87.45,
+      "pooled_acc": 88.86,
+      "pooled_correct": 2505,
+      "macro_gen_tok": 2919.9,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 2919.9,
+      "ds_acc": {
+        "MATH-500": 81.0,
+        "GSM8K": 89.84,
+        "SVAMP": 91.5
+      },
+      "ds_gen_tok": {
+        "MATH-500": 5364.5,
+        "GSM8K": 2000.9,
+        "SVAMP": 1394.4
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 5364.5,
+        "GSM8K": 2000.9,
+        "SVAMP": 1394.4
+      }
+    },
+    "BoN-PRM-4": {
+      "macro_acc": 88.71,
+      "pooled_acc": 90.92,
+      "pooled_correct": 2563,
+      "macro_gen_tok": 2919.9,
+      "macro_prm_tok": 2698.5,
+      "macro_sys_tok": 5618.4,
+      "ds_acc": {
+        "MATH-500": 79.2,
+        "GSM8K": 93.33,
+        "SVAMP": 93.6
+      },
+      "ds_gen_tok": {
+        "MATH-500": 5364.5,
+        "GSM8K": 2000.9,
+        "SVAMP": 1394.4
+      },
+      "ds_prm_tok": {
+        "MATH-500": 5180.7,
+        "GSM8K": 1762.2,
+        "SVAMP": 1152.5
+      },
+      "ds_sys_tok": {
+        "MATH-500": 10545.3,
+        "GSM8K": 3763.1,
+        "SVAMP": 2546.9
+      }
+    },
+    "WBoN-PRM-4": {
+      "macro_acc": 89.56,
+      "pooled_acc": 91.34,
+      "pooled_correct": 2575,
+      "macro_gen_tok": 2919.9,
+      "macro_prm_tok": 2698.5,
+      "macro_sys_tok": 5618.4,
+      "ds_acc": {
+        "MATH-500": 81.8,
+        "GSM8K": 93.18,
+        "SVAMP": 93.7
+      },
+      "ds_gen_tok": {
+        "MATH-500": 5364.5,
+        "GSM8K": 2000.9,
+        "SVAMP": 1394.4
+      },
+      "ds_prm_tok": {
+        "MATH-500": 5180.7,
+        "GSM8K": 1762.2,
+        "SVAMP": 1152.5
+      },
+      "ds_sys_tok": {
+        "MATH-500": 10545.3,
+        "GSM8K": 3763.1,
+        "SVAMP": 2546.9
+      }
+    },
+    "SC-Cap5120(4)": {
+      "macro_acc": 86.45,
+      "pooled_acc": 88.33,
+      "pooled_correct": 2490,
+      "macro_gen_tok": 2335.9,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 2335.9,
+      "ds_acc": {
+        "MATH-500": 78.0,
+        "GSM8K": 89.84,
+        "SVAMP": 91.5
+      },
+      "ds_gen_tok": {
+        "MATH-500": 3622.1,
+        "GSM8K": 1991.1,
+        "SVAMP": 1394.4
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 3622.1,
+        "GSM8K": 1991.1,
+        "SVAMP": 1394.4
+      }
+    },
+    "BoN-PRM-Cap5120-4": {
+      "macro_acc": 87.91,
+      "pooled_acc": 90.49,
+      "pooled_correct": 2551,
+      "macro_gen_tok": 2335.9,
+      "macro_prm_tok": 2122.2,
+      "macro_sys_tok": 4458.1,
+      "ds_acc": {
+        "MATH-500": 76.8,
+        "GSM8K": 93.33,
+        "SVAMP": 93.6
+      },
+      "ds_gen_tok": {
+        "MATH-500": 3622.1,
+        "GSM8K": 1991.1,
+        "SVAMP": 1394.4
+      },
+      "ds_prm_tok": {
+        "MATH-500": 3461.6,
+        "GSM8K": 1752.6,
+        "SVAMP": 1152.5
+      },
+      "ds_sys_tok": {
+        "MATH-500": 7083.7,
+        "GSM8K": 3743.7,
+        "SVAMP": 2546.9
+      }
+    },
+    "SC(8)": {
+      "macro_acc": 89.08,
+      "pooled_acc": 90.24,
+      "pooled_correct": 2544,
+      "macro_gen_tok": 5852.3,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 5852.3,
+      "ds_acc": {
+        "MATH-500": 83.8,
+        "GSM8K": 91.13,
+        "SVAMP": 92.3
+      },
+      "ds_gen_tok": {
+        "MATH-500": 10768.2,
+        "GSM8K": 3999.7,
+        "SVAMP": 2789.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 10768.2,
+        "GSM8K": 3999.7,
+        "SVAMP": 2789.0
+      }
+    },
+    "BoN-PRM-8": {
+      "macro_acc": 89.91,
+      "pooled_acc": 92.16,
+      "pooled_correct": 2598,
+      "macro_gen_tok": 5852.3,
+      "macro_prm_tok": 5411.2,
+      "macro_sys_tok": 11263.5,
+      "ds_acc": {
+        "MATH-500": 80.2,
+        "GSM8K": 94.62,
+        "SVAMP": 94.9
+      },
+      "ds_gen_tok": {
+        "MATH-500": 10768.2,
+        "GSM8K": 3999.7,
+        "SVAMP": 2789.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 10402.1,
+        "GSM8K": 3524.5,
+        "SVAMP": 2307.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 21170.3,
+        "GSM8K": 7524.1,
+        "SVAMP": 5096.0
+      }
+    },
+    "WBoN-PRM-8": {
+      "macro_acc": 91.38,
+      "pooled_acc": 92.91,
+      "pooled_correct": 2619,
+      "macro_gen_tok": 5852.3,
+      "macro_prm_tok": 5411.2,
+      "macro_sys_tok": 11263.5,
+      "ds_acc": {
+        "MATH-500": 84.8,
+        "GSM8K": 94.54,
+        "SVAMP": 94.8
+      },
+      "ds_gen_tok": {
+        "MATH-500": 10768.2,
+        "GSM8K": 3999.7,
+        "SVAMP": 2789.0
+      },
+      "ds_prm_tok": {
+        "MATH-500": 10402.1,
+        "GSM8K": 3524.5,
+        "SVAMP": 2307.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 21170.3,
+        "GSM8K": 7524.1,
+        "SVAMP": 5096.0
+      }
+    },
+    "SC-Cap5120(8)": {
+      "macro_acc": 87.15,
+      "pooled_acc": 89.22,
+      "pooled_correct": 2515,
+      "macro_gen_tok": 3729.1,
+      "macro_prm_tok": 0.0,
+      "macro_sys_tok": 3729.1,
+      "ds_acc": {
+        "MATH-500": 78.0,
+        "GSM8K": 91.05,
+        "SVAMP": 92.4
+      },
+      "ds_gen_tok": {
+        "MATH-500": 4580.4,
+        "GSM8K": 3835.5,
+        "SVAMP": 2771.5
+      },
+      "ds_prm_tok": {
+        "MATH-500": 0.0,
+        "GSM8K": 0.0,
+        "SVAMP": 0.0
+      },
+      "ds_sys_tok": {
+        "MATH-500": 4580.4,
+        "GSM8K": 3835.5,
+        "SVAMP": 2771.5
+      }
+    },
+    "BoN-PRM-Cap5120-8": {
+      "macro_acc": 88.68,
+      "pooled_acc": 91.49,
+      "pooled_correct": 2579,
+      "macro_gen_tok": 3729.1,
+      "macro_prm_tok": 3329.9,
+      "macro_sys_tok": 7059.0,
+      "ds_acc": {
+        "MATH-500": 76.6,
+        "GSM8K": 94.54,
+        "SVAMP": 94.9
+      },
+      "ds_gen_tok": {
+        "MATH-500": 4580.4,
+        "GSM8K": 3835.5,
+        "SVAMP": 2771.5
+      },
+      "ds_prm_tok": {
+        "MATH-500": 4329.2,
+        "GSM8K": 3369.9,
+        "SVAMP": 2290.5
+      },
+      "ds_sys_tok": {
+        "MATH-500": 8909.6,
+        "GSM8K": 7205.4,
+        "SVAMP": 5061.9
+      }
+    }
+  },
+  "reference_rhvoc_maxacc": {
+    "macro_acc": 91.98,
+    "pooled_acc": 92.59,
+    "pooled_correct": 2610,
+    "macro_gen_tok": 1368.6,
+    "macro_prm_tok": 88.8,
+    "macro_sys_tok": 1457.4,
+    "ds_acc": {
+      "MATH-500": 89.0,
+      "GSM8K": 92.65,
+      "SVAMP": 94.3
+    },
+    "ds_gen_tok": {
+      "MATH-500": 1970.2,
+      "GSM8K": 1138.0,
+      "SVAMP": 997.7
+    },
+    "ds_prm_tok": {
+      "MATH-500": 75.3,
+      "GSM8K": 111.0,
+      "SVAMP": 80.0
+    },
+    "ds_sys_tok": {
+      "MATH-500": 2045.5,
+      "GSM8K": 1249.0,
+      "SVAMP": 1077.7
+    },
+    "esc_pct": 85.85,
+    "prm_call_pct": 9.72,
+    "kind": "rhvoc",
+    "prm_tok_saving_vs_bon_pct": 93.37
+  },
+  "reference_rhvoc_highrec": {
+    "macro_acc": 91.63,
+    "pooled_acc": 92.16,
+    "pooled_correct": 2598,
+    "macro_gen_tok": 1249.2,
+    "macro_prm_tok": 67.1,
+    "macro_sys_tok": 1316.2,
+    "ds_acc": {
+      "MATH-500": 88.8,
+      "GSM8K": 91.89,
+      "SVAMP": 94.2
+    },
+    "ds_gen_tok": {
+      "MATH-500": 1754.5,
+      "GSM8K": 1036.6,
+      "SVAMP": 956.4
+    },
+    "ds_prm_tok": {
+      "MATH-500": 45.2,
+      "GSM8K": 86.6,
+      "SVAMP": 69.4
+    },
+    "ds_sys_tok": {
+      "MATH-500": 1799.7,
+      "GSM8K": 1123.2,
+      "SVAMP": 1025.8
+    },
+    "esc_pct": 69.0,
+    "prm_call_pct": 7.8,
+    "kind": "rhvoc",
+    "prm_tok_saving_vs_bon_pct": 94.99
+  },
+  "reference_c1": {
+    "macro_acc": 90.07,
+    "pooled_acc": 90.32,
+    "pooled_correct": 2546,
+    "macro_gen_tok": 927.6,
+    "macro_prm_tok": 0.0,
+    "macro_sys_tok": 927.6,
+    "ds_acc": {
+      "MATH-500": 88.0,
+      "GSM8K": 89.01,
+      "SVAMP": 93.2
+    },
+    "ds_gen_tok": {
+      "MATH-500": 1423.8,
+      "GSM8K": 690.4,
+      "SVAMP": 668.6
+    },
+    "ds_prm_tok": {
+      "MATH-500": 0.0,
+      "GSM8K": 0.0,
+      "SVAMP": 0.0
+    },
+    "ds_sys_tok": {
+      "MATH-500": 1423.8,
+      "GSM8K": 690.4,
+      "SVAMP": 668.6
+    },
+    "esc_pct": 0.0,
+    "prm_call_pct": 0.0,
+    "kind": "baseline"
+  }
+}

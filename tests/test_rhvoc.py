@@ -13,6 +13,7 @@ from rhvoc import (
     RHVoCController,
     Stage1State,
     aggregate_step_rewards,
+    answers_equivalent,
     arbitrate_stage3,
     extract_boxed_answer,
     extract_stage1_features,
@@ -151,6 +152,75 @@ class TestRHVoC(unittest.TestCase):
         self.assertEqual(out_2v1.branch, "fallback_2v1")
         self.assertEqual(out_2v1.final_answer, "826")
         self.assertEqual(out_2v1.prm_tokens, 0)
+
+    def test_mathematical_equivalence_consensus_and_missing_prm_validation(self) -> None:
+        # Equivalent forms such as \frac{1}{2} and 0.5 must short-circuit at zero PRM cost
+        self.assertTrue(answers_equivalent(r"\frac{1}{2}", "0.5"))
+        self.assertTrue(answers_equivalent(r"\dfrac{3}{4}", "0.75"))
+        self.assertTrue(answers_equivalent(r"-\frac{2}{4}", "-0.50"))
+        self.assertTrue(answers_equivalent("1,000", "1000"))
+        self.assertFalse(answers_equivalent(r"\frac{1}{2}", r"\frac{1}{3}"))
+
+        out_equiv = arbitrate_stage3(
+            answer_1=r"\frac{1}{2}",
+            valid_1=True,
+            tokens_1=600,
+            escalate=True,
+            answer_2="0.5",
+            valid_2=True,
+            tokens_2=700,
+            use_prm=True,
+        )
+        self.assertEqual(out_equiv.branch, "consensus_short_circuit")
+        self.assertFalse(out_equiv.prm_invoked)
+        self.assertEqual(out_equiv.prm_tokens, 0)
+
+        # Verifier-free 2-vs-1 also respects mathematical equivalence
+        out_2v1_eq = arbitrate_stage3(
+            answer_1="1",
+            valid_1=True,
+            tokens_1=600,
+            escalate=True,
+            answer_2=r"\frac{1}{2}",
+            valid_2=True,
+            tokens_2=700,
+            use_prm=False,
+            tiebreak_answer="0.5",
+            tiebreak_valid=True,
+            tiebreak_tokens=400,
+        )
+        self.assertEqual(out_2v1_eq.branch, "fallback_2v1")
+        self.assertEqual(out_2v1_eq.chosen_stage, 2)
+
+        # Missing PRM step scores must raise ValueError instead of silently logging prm_invoked=True, prm_tokens=0
+        with self.assertRaises(ValueError):
+            arbitrate_stage3(
+                answer_1="1610",
+                valid_1=True,
+                tokens_1=600,
+                escalate=True,
+                answer_2="826",
+                valid_2=True,
+                tokens_2=700,
+                use_prm=True,
+            )
+
+        # Missing/zero PRM token counts with PRM steps must also raise ValueError
+        with self.assertRaises(ValueError):
+            arbitrate_stage3(
+                answer_1="1610",
+                valid_1=True,
+                tokens_1=600,
+                escalate=True,
+                answer_2="826",
+                valid_2=True,
+                tokens_2=700,
+                prm_steps_1=[0.9, 0.2],
+                prm_steps_2=[0.95, 0.96],
+                prm_tokens_1=0,
+                prm_tokens_2=0,
+                use_prm=True,
+            )
 
     def test_step_fusion_rules_and_llama_header_matching(self) -> None:
         probs = [0.9, 0.5, 0.8]

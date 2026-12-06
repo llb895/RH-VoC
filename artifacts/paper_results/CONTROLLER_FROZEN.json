@@ -1,0 +1,87 @@
+{
+  "created_at": 1795754459.9342723,
+  "train_scored_sha256": "c29b5b69dc6307a7425e164ed035280b7a6d57a386f9e199e322727dba31c9eb",
+  "leakage_audit_sha256": "b7a15c5027a23d1c533a42b96fbac1c6ba3dd5f718914492829c88f498f853c5",
+  "variants": {
+    "blackbox": {
+      "pkl_sha256": "908578e03dab0c2063785cadae13f79a25ed24ff48367ab1acfa0c7d6e4b006f",
+      "locked_working_points": {
+        "C1_first_Acc": {
+          "force_s1": "C1",
+          "lam0": 0.0,
+          "lam1": 0.005,
+          "train_oof": [
+            0.905,
+            1250.615,
+            0.345
+          ]
+        },
+        "3H_Acc": {
+          "force_s1": null,
+          "lam0": 0.05,
+          "lam1": 0.005,
+          "train_oof": [
+            0.8999999999999999,
+            1259.4733333333334,
+            0.3566666666666667
+          ]
+        },
+        "3H_CostSave": {
+          "force_s1": null,
+          "lam0": 0.18,
+          "lam1": 0.12,
+          "train_oof": [
+            0.9016666666666666,
+            912.645,
+            0.0
+          ]
+        }
+      },
+      "train_heuristic_thresholds": {
+        "c1_len_q75": 884.75,
+        "c1_len_q65": 783.35,
+        "c1_lp_q25": -0.018811407740793634
+      }
+    },
+    "logprobs": {
+      "pkl_sha256": "46f6ac0368ce68126dd617c9207a6603dd8f1a719459005047126558bb7fdd7f",
+      "locked_working_points": {
+        "C1_first_Acc": {
+          "force_s1": "C1",
+          "lam0": 0.0,
+          "lam1": 0.005,
+          "train_oof": [
+            0.91,
+            1284.13,
+            0.40166666666666667
+          ]
+        },
+        "3H_Acc": {
+          "force_s1": null,
+          "lam0": 0.05,
+          "lam1": 0.005,
+          "train_oof": [
+            0.9016666666666666,
+            1272.2433333333333,
+            0.39666666666666667
+          ]
+        },
+        "3H_CostSave": {
+          "force_s1": null,
+          "lam0": 0.18,
+          "lam1": 0.12,
+          "train_oof": [
+            0.9016666666666666,
+            917.2333333333333,
+            0.006666666666666667
+          ]
+        }
+      },
+      "train_heuristic_thresholds": {
+        "c1_len_q75": 884.75,
+        "c1_len_q65": 783.35,
+        "c1_lp_q25": -0.018811407740793634
+      }
+    }
+  }
+}
